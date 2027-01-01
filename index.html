@@ -347,22 +347,54 @@
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
+    .news-thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f766e 0%, #1e40af 100%);
+      display: block;
+    }
+
     .news-thumb {
       width: 100%;
-      height: 180px;
+      height: 100%;
       object-fit: cover;
-      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
       display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .news-card:hover .news-thumb {
+      transform: scale(1.03);
     }
 
     .news-thumb-placeholder {
       width: 100%;
-      height: 180px;
+      height: 100%;
       background: linear-gradient(135deg, #0f766e 0%, #1e40af 100%);
-      color: rgba(255, 255, 255, 0.9);
-      display: grid;
-      place-items: center;
+      color: rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .news-thumb-placeholder .ph-icon {
       font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .news-thumb-placeholder .ph-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.9;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .news-body {
@@ -396,6 +428,16 @@
       font-weight: 700;
       line-height: 1.4;
       color: var(--ink);
+    }
+
+    .news-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .news-title a:hover {
+      color: var(--brand);
+      text-decoration: underline;
     }
 
     .news-desc {
@@ -1051,24 +1093,35 @@ jobs:
 
         const cardsHtml = filtered.map((art) => {
           const tags = (art.keywords || art.ai_tag || []).slice(0, 3);
-          const thumbHtml = art.image_url
-            ? `<img class="news-thumb" src="${escapeHtml(art.image_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'news-thumb-placeholder\\'>🔬</div>'">`
-            : `<div class="news-thumb-placeholder" aria-hidden="true">🔬</div>`;
+          const originalUrl = art.link || art.source_url || "";
+          const sourceLabel = art.source_name || "ไม่ระบุแหล่งข่าว";
+          const placeholderHtml = `<div class="news-thumb-placeholder" aria-hidden="true"><span class="ph-icon">🔬</span><span class="ph-label">${escapeHtml(sourceLabel)}</span></div>`;
+          const thumbInner = art.image_url
+            ? `<img class="news-thumb" src="${escapeHtml(art.image_url)}" alt="${escapeHtml(art.title || "ภาพประกอบข่าว")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="news-thumb-placeholder" style="display:none;" aria-hidden="true"><span class="ph-icon">🔬</span><span class="ph-label">${escapeHtml(sourceLabel)}</span></div>`
+            : placeholderHtml;
+
+          const thumbBlock = originalUrl
+            ? `<a class="news-thumb-wrap" href="${escapeHtml(originalUrl)}" target="_blank" rel="noopener" aria-label="เปิดอ่านข่าวต้นฉบับ: ${escapeHtml(art.title || "")}">${thumbInner}</a>`
+            : `<div class="news-thumb-wrap">${thumbInner}</div>`;
+
+          const titleBlock = originalUrl
+            ? `<h3 class="news-title"><a href="${escapeHtml(originalUrl)}" target="_blank" rel="noopener">${escapeHtml(art.title || "ไม่มีหัวข้อ")}</a></h3>`
+            : `<h3 class="news-title">${escapeHtml(art.title || "ไม่มีหัวข้อ")}</h3>`;
 
           return `
             <article class="news-card">
-              ${thumbHtml}
+              ${thumbBlock}
               <div class="news-body">
                 <div class="news-meta">
-                  <span class="news-source">${escapeHtml(art.source_name || "ไม่ระบุแหล่งข่าว")}</span>
+                  <span class="news-source">${escapeHtml(sourceLabel)}</span>
                   <span>${formatThaiDate(art.pubDate)}</span>
                 </div>
-                <h3 class="news-title">${escapeHtml(art.title || "ไม่มีหัวข้อ")}</h3>
+                ${titleBlock}
                 <p class="news-desc">${escapeHtml(art.description || "ไม่มีคำอธิบายย่อ")}</p>
                 ${tags.length ? `<div class="news-tags">${tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>` : ""}
                 <div class="news-actions">
                   <button type="button" class="btn btn-secondary read-more-btn" data-index="${state.articles.indexOf(art)}" style="padding:6px 12px; font-size:0.82rem;">อ่านสรุปในหน้านี้</button>
-                  ${art.link ? `<a class="link-btn" href="${escapeHtml(art.link)}" target="_blank" rel="noopener">เว็บต้นทาง ↗</a>` : ""}
+                  ${originalUrl ? `<a class="link-btn" href="${escapeHtml(originalUrl)}" target="_blank" rel="noopener">อ่านข่าวต้นฉบับ ↗</a>` : `<span style="font-size:0.78rem; color:var(--muted);">ไม่มีลิงก์ต้นทาง</span>`}
                 </div>
               </div>
             </article>`;
@@ -1088,15 +1141,16 @@ jobs:
       el.sourceFilter.addEventListener("change", renderFiltered);
 
       function openModal(art) {
+        const originalUrl = art.link || art.source_url || "";
         el.modalSource.textContent = art.source_name || "แหล่งข่าว";
         el.modalTitle.textContent = art.title || "";
         el.modalDate.textContent = "เผยแพร่เมื่อ: " + formatThaiDate(art.pubDate);
         el.modalImageWrap.innerHTML = art.image_url
-          ? `<img src="${escapeHtml(art.image_url)}" alt="" style="width:100%; max-height:280px; object-fit:cover; border-radius:8px;">`
+          ? `<img src="${escapeHtml(art.image_url)}" alt="${escapeHtml(art.title || "ภาพประกอบข่าว")}" referrerpolicy="no-referrer" style="width:100%; max-height:280px; object-fit:cover; border-radius:8px;" onerror="this.style.display='none';">`
           : "";
         el.modalBody.textContent = art.content || art.description || "ไม่มีเนื้อหาเพิ่มเติม";
-        if (art.link) {
-          el.modalExternalLink.href = art.link;
+        if (originalUrl) {
+          el.modalExternalLink.href = originalUrl;
           el.modalExternalLink.style.display = "inline-flex";
         } else {
           el.modalExternalLink.style.display = "none";
