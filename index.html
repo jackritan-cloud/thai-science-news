@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ThaiSci Daily — ข่าววิทยาศาสตร์ไทยรายวัน (GitHub + NewsData.io)</title>
+  <title>ThaiSci Daily — ข่าววิทยาศาสตร์ไทยรายวัน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -152,6 +152,10 @@
     .connect-card {
       margin-bottom: var(--space-6);
       padding: var(--space-4) var(--space-6);
+    }
+
+    .connect-card.collapsed {
+      display: none;
     }
 
     .mode-switch {
@@ -314,9 +318,10 @@
     .toolbar-stats {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
+      gap: var(--space-3);
       font-size: 0.85rem;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
     /* News Grid */
@@ -460,7 +465,7 @@
 
     .empty-desc {
       margin: 0 auto var(--space-4);
-      max-width: 560px;
+      max-width: 580px;
       font-size: 0.9rem;
       color: var(--muted);
     }
@@ -560,7 +565,7 @@
         <div class="brand-logo" aria-hidden="true">🔬</div>
         <div>
           <h1 class="brand-title">ThaiSci Daily — ข่าววิทยาศาสตร์ไทยรายวัน</h1>
-          <p class="brand-sub">เชื่อมต่อ GitHub Repository + NewsData.io API (หมวด Science ภาษาไทย)</p>
+          <p class="brand-sub">อัปเดตอัตโนมัติทุกวันจาก NewsData.io API V2 บน GitHub Pages</p>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="เมนูหลัก">
@@ -573,32 +578,32 @@
   <main class="container">
     <!-- TAB 1: NEWS FEED -->
     <div id="panel-feed" class="view-panel active">
-      <section class="card connect-card" aria-label="ตั้งค่าแหล่งข้อมูลข่าว">
+      <section id="connectCard" class="card connect-card" aria-label="ตั้งค่าแหล่งข้อมูลข่าว">
         <div class="mode-switch">
-          <button type="button" class="mode-pill active" data-mode="github">🐙 โหมด 1: ดึง JSON จาก GitHub Repo (แนะนำสำหรับ GitHub Pages)</button>
+          <button type="button" class="mode-pill active" data-mode="github">🐙 โหมด 1: โหลด JSON อัตโนมัติจาก GitHub Pages</button>
           <button type="button" class="mode-pill" data-mode="direct">🔑 โหมด 2: เรียก NewsData.io API โดยตรง</button>
         </div>
 
-        <!-- Mode 1: GitHub Raw JSON -->
+        <!-- Mode 1: GitHub Pages Local JSON -->
         <div id="mode-github" class="form-grid github-grid">
           <div class="field">
             <label for="ghOwner">GitHub Username / Org</label>
-            <input id="ghOwner" class="input" type="text" placeholder="เช่น somchai-dev">
+            <input id="ghOwner" class="input" type="text" value="jackritan-cloud">
           </div>
           <div class="field">
             <label for="ghRepo">Repository Name</label>
-            <input id="ghRepo" class="input" type="text" placeholder="เช่น thai-science-news">
+            <input id="ghRepo" class="input" type="text" value="thai-science-news">
           </div>
           <div class="field">
             <label for="ghBranch">Branch</label>
             <input id="ghBranch" class="input" type="text" value="main">
           </div>
           <div class="field">
-            <label for="ghPath">ไฟล์ JSON ใน Repo</label>
+            <label for="ghPath">ไฟล์ JSON ใน Repo (โหลดอัตโนมัติเมื่อเปิดหน้า)</label>
             <input id="ghPath" class="input" type="text" value="data/science-news-th.json">
           </div>
           <div>
-            <button id="fetchGhBtn" type="button" class="btn btn-primary" style="width:100%;">ดึงข่าวจาก GitHub</button>
+            <button id="fetchGhBtn" type="button" class="btn btn-primary" style="width:100%;">โหลดข่าวล่าสุด</button>
           </div>
         </div>
 
@@ -619,8 +624,8 @@
 
         <div class="connect-footer">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="sourceBadge" class="badge badge-info">ยังไม่ได้เชื่อมต่อข้อมูล</span>
-            <span id="statusDetail">เลือกโหมดด้านบนเพื่อดึงข่าววิทยาศาสตร์ภาษาไทย</span>
+            <span id="sourceBadge" class="badge badge-info">กำลังโหลดข่าวอัตโนมัติ...</span>
+            <span id="statusDetail">กำลังอ่านข้อมูลจาก ./data/science-news-th.json</span>
           </div>
           <button id="loadSampleBtn" type="button" class="btn btn-secondary" style="padding:5px 12px; font-size:0.8rem;">ดูตัวอย่างโครงสร้างข่าว (Sample Data)</button>
         </div>
@@ -642,6 +647,7 @@
         <div class="toolbar-stats">
           <span id="countStat">0 บทความ</span>
           <span id="updatedStat"></span>
+          <button id="toggleSettingsBtn" type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.8rem;">⚙️ แหล่งข้อมูล</button>
         </div>
       </section>
 
@@ -649,9 +655,9 @@
       <section id="newsContainer">
         <div class="empty-state">
           <div class="empty-icon">🛰️</div>
-          <h2 class="empty-title">พร้อมเชื่อมต่อข่าววิทยาศาสตร์ภาษาไทยรายวัน</h2>
+          <h2 class="empty-title">กำลังเชื่อมต่อข่าววิทยาศาสตร์ภาษาไทยรายวัน</h2>
           <p class="empty-desc">
-            กรอกข้อมูล <strong>GitHub Repository</strong> ที่รัน GitHub Actions เก็บไฟล์ JSON จาก NewsData.io หรือสลับไปที่ <strong>โหมดเรียก NewsData.io API โดยตรง</strong> เพื่อดึงข่าวจริงทันที
+            เมื่ออัปโหลดไฟล์ <code>index.html</code> นี้ขึ้น GitHub Pages ที่ <strong>jackritan-cloud/thai-science-news</strong> หน้าเว็บจะซ่อนแผงตั้งค่าและแสดงข่าวจาก <code>./data/science-news-th.json</code> โดยอัตโนมัติทันทีที่เปิดหน้า
           </p>
           <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
             <button id="goGithubGuideBtn" type="button" class="btn btn-primary">ดูวิธีตั้งค่า GitHub Actions</button>
@@ -665,15 +671,15 @@
     <div id="panel-github" class="view-panel">
       <div class="guide-stack">
         <article class="card">
-          <h2 style="margin-top:0; font-size:1.15rem;">สถาปัตยกรรม: เชื่อม GitHub + NewsData.io อย่างปลอดภัย</h2>
+          <h2 style="margin-top:0; font-size:1.15rem;">สถาปัตยกรรม: โหลดข่าวอัตโนมัติบน GitHub Pages (jackritan-cloud/thai-science-news)</h2>
           <p style="color:var(--muted); margin-bottom:0;">
-            เนื่องจาก <strong>NewsData.io</strong> ห้ามเปิดเผย API Key ในโค้ดหน้าเว็บสาธารณะ (Client-side) วิธีที่ดีที่สุดสำหรับเว็บที่โฮสต์บน <strong>GitHub Pages</strong> คือให้ <strong>GitHub Actions</strong> รันสคริปต์ Python ทุกเช้าโดยดึง Key จาก <em>GitHub Secrets</em> แล้วบันทึกผลลัพธ์เป็นไฟล์ JSON ใน Repo จากนั้นหน้าเว็บนี้จะดึงไฟล์ JSON นั้นมาแสดงผลได้ฟรี 100%
+            เมื่อคุณนำไฟล์ <code>index.html</code> นี้ไปวางใน Repository <strong>thai-science-news</strong> หน้าเว็บจะเรียกอ่านไฟล์ <code>./data/science-news-th.json</code> ที่ <strong>GitHub Actions</strong> ดึงจาก NewsData.io API V2 มาบันทึกไว้ให้ทุกวันโดยอัตโนมัติทันทีที่เปิดเว็บไซต์
           </p>
         </article>
 
         <article class="card">
           <div class="code-head">
-            <h3 class="code-title">1. สร้างไฟล์ <code>scripts/fetch_news.py</code> ใน Repository</h3>
+            <h3 class="code-title">1. ไฟล์ <code>scripts/fetch_news.py</code> (ใช้ <code>remove_duplicate</code> ของ V2)</h3>
             <button type="button" class="btn btn-secondary copy-code-btn" data-target="pyCode" style="padding:6px 12px; font-size:0.82rem;">คัดลอกโค้ด Python</button>
           </div>
           <pre id="pyCode" class="code-block">import json
@@ -682,16 +688,18 @@ from datetime import datetime, timezone
 import requests
 
 API_KEY = os.environ["NEWSDATA_API_KEY"]
-URL = "https://newsdata.io/api/2/news"
+URL = "(link removed)"
 
 params = {
     "apikey": API_KEY,
     "language": "th",
     "category": "science",
-    "removeduplicate": 1
+    "remove_duplicate": 1
 }
 
 res = requests.get(URL, params=params, timeout=20)
+if not res.ok:
+    print("API Error:", res.text)
 res.raise_for_status()
 payload = res.json()
 
@@ -710,7 +718,7 @@ print(f"Saved {len(output['results'])} Thai science articles.")</pre>
 
         <article class="card">
           <div class="code-head">
-            <h3 class="code-title">2. สร้างไฟล์ <code>.github/workflows/daily-science-news.yml</code></h3>
+            <h3 class="code-title">2. ไฟล์ <code>.github/workflows/daily-science-news.yml</code></h3>
             <button type="button" class="btn btn-secondary copy-code-btn" data-target="ymlCode" style="padding:6px 12px; font-size:0.82rem;">คัดลอกไฟล์ Workflow</button>
           </div>
           <pre id="ymlCode" class="code-block">name: Daily Thai Science News
@@ -751,22 +759,12 @@ jobs:
           git diff --staged --quiet || git commit -m "chore: update daily Thai science news"
           git push</pre>
         </article>
-
-        <article class="card">
-          <h3 class="code-title" style="margin-bottom:8px;">3. ขั้นตอนเปิดใช้งานบน GitHub</h3>
-          <ol style="margin:0; padding-left:20px; color:var(--muted); font-size:0.92rem;">
-            <li>สร้าง Repository ใหม่บน GitHub แล้วอัปโหลดไฟล์เว็บแอพนี้เป็น <code>index.html</code></li>
-            <li>ไปที่ <strong>Settings → Secrets and variables → Actions</strong> แล้วเพิ่ม Secret ชื่อ <code>NEWSDATA_API_KEY</code></li>
-            <li>ไปที่แท็บ <strong>Actions</strong> กดรัน <em>Daily Thai Science News</em> หนึ่งครั้ง เพื่อสร้างไฟล์ <code>data/science-news-th.json</code></li>
-            <li>เปิด <strong>Settings → Pages</strong> เลือก Deploy from branch <code>main</code> แล้วนำชื่อ User/Repo มากรอกในหน้าแรกของเว็บแอพนี้ได้ทันที</li>
-          </ol>
-        </article>
       </div>
     </div>
 
     <footer class="footer-note">
-      ขับเคลื่อนด้วย <a href="https://newsdata.io/documentation/news-api" target="_blank" rel="noopener">NewsData.io News API V2</a> •
-      <a href="https://github.com/newsdataapi" target="_blank" rel="noopener">NewsData.io on GitHub</a>
+      ข้อมูลข่าววิทยาศาสตร์ภาษาไทยจาก NewsData.io API V2 •
+      <a href="https://github.com/jackritan-cloud/" target="_blank" rel="noopener">GitHub: jackritan-cloud</a>
     </footer>
   </main>
 
@@ -800,6 +798,8 @@ jobs:
       };
 
       const el = {
+        connectCard: document.getElementById("connectCard"),
+        toggleSettingsBtn: document.getElementById("toggleSettingsBtn"),
         modeGithub: document.getElementById("mode-github"),
         modeDirect: document.getElementById("mode-direct"),
         ghOwner: document.getElementById("ghOwner"),
@@ -850,6 +850,10 @@ jobs:
       });
       el.goGithubGuideBtn.addEventListener("click", () => switchTab("github"));
 
+      el.toggleSettingsBtn.addEventListener("click", () => {
+        el.connectCard.classList.toggle("collapsed");
+      });
+
       // Connection mode switch
       document.querySelectorAll(".mode-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
@@ -871,38 +875,44 @@ jobs:
       }
       el.dismissErrBtn.addEventListener("click", hideError);
 
-      // Fetch from GitHub Raw JSON
-      el.fetchGhBtn.addEventListener("click", async () => {
-        const owner = el.ghOwner.value.trim();
-        const repo = el.ghRepo.value.trim();
-        const branch = el.ghBranch.value.trim() || "main";
-        const path = el.ghPath.value.trim().replace(/^\/+/, "");
+      // Load JSON from GitHub Pages relative path (same repo)
+      async function loadFromRepoJson(isAutoInit) {
+        const path = (el.ghPath.value.trim() || "data/science-news-th.json").replace(/^\/+/, "");
+        const localUrl = "./" + path;
+        const owner = el.ghOwner.value.trim() || "jackritan-cloud";
+        const repo = el.ghRepo.value.trim() || "thai-science-news";
 
-        if (!owner || !repo || !path) {
-          showError("กรุณากรอก GitHub Username, Repository Name และ Path ของไฟล์ JSON ให้ครบถ้วน");
-          return;
-        }
-
-        const rawUrl = `about:invalid#zPythonSafez`;
         hideError();
         el.fetchGhBtn.disabled = true;
         el.sourceBadge.className = "badge badge-info";
-        el.sourceBadge.textContent = "กำลังโหลดจาก GitHub...";
+        el.sourceBadge.textContent = "กำลังโหลดไฟล์ข่าว...";
 
         try {
-          const res = await fetch(rawUrl, { cache: "no-store" });
-          if (!res.ok) throw new Error(`ไม่พบไฟล์ใน GitHub (HTTP ${res.status})`);
+          const res = await fetch(localUrl, { cache: "no-store" });
+          if (!res.ok) {
+            throw new Error(`ไม่พบไฟล์ ${localUrl} (HTTP ${res.status})`);
+          }
           const data = await res.json();
           const list = Array.isArray(data) ? data : (data.results || []);
-          loadArticles(list, false, `GitHub: ${owner}/${repo}`, data.fetched_at || null);
+          loadArticles(list, false, `GitHub Pages (${owner}/${repo})`, data.fetched_at || null);
+          // Collapse settings card automatically when live GitHub Pages JSON loads
+          el.connectCard.classList.add("collapsed");
         } catch (err) {
-          showError(err.message);
-          el.sourceBadge.className = "badge badge-err";
-          el.sourceBadge.textContent = "เชื่อมต่อ GitHub ไม่สำเร็จ";
+          if (isAutoInit) {
+            el.sourceBadge.className = "badge badge-info";
+            el.sourceBadge.textContent = "พร้อมใช้งานบน GitHub Pages";
+            el.statusDetail.textContent = "เมื่ออัปโหลดขึ้น GitHub Pages ที่มีไฟล์ " + path + " หน้าเว็บจะซ่อนแผงนี้และแสดงข่าวอัตโนมัติ";
+          } else {
+            showError(err.message + " — ตรวจสอบว่าไฟล์ถูกสร้างโดย GitHub Actions แล้ว และเปิดใช้งาน GitHub Pages ใน Repo เดียวกัน");
+            el.sourceBadge.className = "badge badge-err";
+            el.sourceBadge.textContent = "ไม่พบไฟล์ JSON";
+          }
         } finally {
           el.fetchGhBtn.disabled = false;
         }
-      });
+      }
+
+      el.fetchGhBtn.addEventListener("click", () => loadFromRepoJson(false));
 
       // Fetch directly from NewsData.io API V2
       el.fetchApiBtn.addEventListener("click", async () => {
@@ -918,7 +928,7 @@ jobs:
           apikey: apiKey,
           language: "th",
           category: "science",
-          removeduplicate: "1"
+          remove_duplicate: "1"
         });
         if (q) params.set("q", q);
 
@@ -936,6 +946,7 @@ jobs:
             throw new Error(msg);
           }
           loadArticles(data.results || [], false, "NewsData.io API V2 (Live)", new Date().toISOString());
+          el.connectCard.classList.add("collapsed");
         } catch (err) {
           showError(err.message);
           el.sourceBadge.className = "badge badge-err";
@@ -953,13 +964,13 @@ jobs:
             article_id: "sample-1",
             title: "[ตัวอย่าง] นักวิจัยไทยพัฒนาวัสดุชีวภาพจากกากกาแฟสำหรับดูดซับโลหะหนักในน้ำเสีย",
             description: "ข้อมูลนี้เป็นตัวอย่างโครงสร้าง JSON จาก NewsData.io เพื่อแสดงหน้าตาการ์ดข่าวและการจัดหมวดหมู่ก่อนเชื่อมต่อ API จริง",
-            content: "นี่คือข้อความตัวอย่าง (Sample Data) สำหรับทดสอบหน้าต่างอ่านรายละเอียดข่าว เมื่อเชื่อมต่อกับ GitHub JSON หรือ NewsData.io API จริง เนื้อหาจริงจากสำนักข่าวจะแสดงในส่วนนี้",
+            content: "นี่คือข้อความตัวอย่าง (Sample Data) สำหรับทดสอบหน้าต่างอ่านรายละเอียดข่าว เมื่ออัปโหลดขึ้น GitHub Pages แล้ว หน้าเว็บจะโหลดข่าวจริงจาก ./data/science-news-th.json โดยอัตโนมัติ",
             source_name: "Sample Science Daily",
             pubDate: new Date().toISOString(),
             category: ["science"],
             keywords: ["วัสดุชีวภาพ", "สิ่งแวดล้อม", "Sample Data"],
             image_url: null,
-            link: "https://newsdata.io/documentation/news-api"
+            link: "https://github.com/jackritan-cloud/"
           },
           {
             article_id: "sample-2",
@@ -971,7 +982,7 @@ jobs:
             category: ["science"],
             keywords: ["ดาราศาสตร์", "อวกาศ", "Sample Data"],
             image_url: null,
-            link: "https://newsdata.io/"
+            link: "https://github.com/jackritan-cloud/"
           },
           {
             article_id: "sample-3",
@@ -983,7 +994,7 @@ jobs:
             category: ["science"],
             keywords: ["AI", "เกษตรแม่นยำ", "Sample Data"],
             image_url: null,
-            link: "https://github.com/newsdataapi"
+            link: "https://github.com/jackritan-cloud/"
           }
         ];
         loadArticles(sample, true, "ข้อมูลตัวอย่าง (Sample Data)", new Date().toISOString());
@@ -998,12 +1009,11 @@ jobs:
         state.fetchedAt = fetchedAt;
 
         el.sourceBadge.className = isSample ? "badge badge-sample" : "badge badge-brand";
-        el.sourceBadge.textContent = isSample ? "Sample Data (ข้อมูลตัวอย่าง)" : "เชื่อมต่อข้อมูลจริงสำเร็จ";
+        el.sourceBadge.textContent = isSample ? "Sample Data (ข้อมูลตัวอย่าง)" : "โหลดข่าวอัตโนมัติสำเร็จ";
         el.statusDetail.textContent = `แหล่งที่มา: ${sourceLabel}`;
 
         el.toolbarSection.style.display = "flex";
 
-        // Populate source filter
         const sources = Array.from(new Set(articles.map((a) => a.source_name).filter(Boolean))).sort();
         el.sourceFilter.innerHTML = '<option value="all">ทุกแหล่งข่าว</option>' +
           sources.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
@@ -1038,7 +1048,7 @@ jobs:
           return;
         }
 
-        const cardsHtml = filtered.map((art, idx) => {
+        const cardsHtml = filtered.map((art) => {
           const tags = (art.keywords || art.ai_tag || []).slice(0, 3);
           const thumbHtml = art.image_url
             ? `<img class="news-thumb" src="${escapeHtml(art.image_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'news-thumb-placeholder\\'>🔬</div>'">`
@@ -1113,7 +1123,7 @@ jobs:
             btn.textContent = "คัดลอกแล้ว ✓";
             setTimeout(() => { btn.textContent = orig; }, 1800);
           } catch {
-            // Fallback: do nothing silently
+            // Ignore clipboard errors
           }
         });
       });
@@ -1139,6 +1149,9 @@ jobs:
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
       }
+
+      // Auto-load ./data/science-news-th.json immediately on page load
+      loadFromRepoJson(true);
     })();
   </script>
 </body>
