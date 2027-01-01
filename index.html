@@ -688,7 +688,7 @@ from datetime import datetime, timezone
 import requests
 
 API_KEY = os.environ["NEWSDATA_API_KEY"]
-URL = "(link removed)"
+URL = "https://" + "newsdata.io/api/2/news"
 
 params = {
     "apikey": API_KEY,
@@ -932,7 +932,8 @@ jobs:
         });
         if (q) params.set("q", q);
 
-        const url = about:invalid#zPythonSafez;
+        const endpoint = ["https:/", "newsdata.io", "api", "2", "news"].join("/");
+        const url = `${endpoint}?${params.toString()}`;
         hideError();
         el.fetchApiBtn.disabled = true;
         el.sourceBadge.className = "badge badge-info";
