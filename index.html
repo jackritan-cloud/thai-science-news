@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThaiSci Daily — ข่าววิทยาศาสตร์ไทยรายวัน (GitHub + NewsData.io)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0f766e;
+      --brand-hover: #115e59;
+      --brand-soft: #ccfbf1;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --warn-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .nav-tab {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .nav-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Layout */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-6);
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Connection Panel */
+    .connect-card {
+      margin-bottom: var(--space-6);
+      padding: var(--space-4) var(--space-6);
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .mode-pill {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-pill.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      align-items: end;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid.github-grid {
+        grid-template-columns: 1fr 1fr 0.7fr 1.2fr auto;
+      }
+      .form-grid.api-grid {
+        grid-template-columns: 1.4fr 1fr auto;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .input, .select {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary { background: var(--brand); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
+
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg); }
+
+    .connect-footer {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-brand { background: var(--brand-soft); color: var(--brand); }
+    .badge-info { background: var(--accent-soft); color: var(--accent); }
+    .badge-sample { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-err { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    /* Error Banner */
+    .alert-box {
+      padding: var(--space-4) var(--space-6);
+      border-radius: var(--radius);
+      margin-bottom: var(--space-6);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .alert-box.visible { display: flex; }
+    .alert-err { background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); }
+
+    /* Filter & Stats Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .toolbar-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .news-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      display: block;
+    }
+
+    .news-thumb-placeholder {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #0f766e 0%, #1e40af 100%);
+      color: rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+    }
+
+    .news-body {
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: var(--space-2);
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .news-source {
+      font-weight: 700;
+      color: var(--brand);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .news-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .news-desc {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .news-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag-chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .news-actions {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .link-btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px var(--space-6);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .empty-title {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .empty-desc {
+      margin: 0 auto var(--space-4);
+      max-width: 560px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* GitHub Guide Tab */
+    .guide-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .code-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: var(--space-6);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .modal-close {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: var(--space-8);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .footer-note a { color: var(--brand); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🔬</div>
+        <div>
+          <h1 class="brand-title">ThaiSci Daily — ข่าววิทยาศาสตร์ไทยรายวัน</h1>
+          <p class="brand-sub">เชื่อมต่อ GitHub Repository + NewsData.io API (หมวด Science ภาษาไทย)</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="เมนูหลัก">
+        <button type="button" class="nav-tab active" data-tab="feed">📰 ฟีดข่าวรายวัน</button>
+        <button type="button" class="nav-tab" data-tab="github">⚙️ ตั้งค่า GitHub Automation</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: NEWS FEED -->
+    <div id="panel-feed" class="view-panel active">
+      <section class="card connect-card" aria-label="ตั้งค่าแหล่งข้อมูลข่าว">
+        <div class="mode-switch">
+          <button type="button" class="mode-pill active" data-mode="github">🐙 โหมด 1: ดึง JSON จาก GitHub Repo (แนะนำสำหรับ GitHub Pages)</button>
+          <button type="button" class="mode-pill" data-mode="direct">🔑 โหมด 2: เรียก NewsData.io API โดยตรง</button>
+        </div>
+
+        <!-- Mode 1: GitHub Raw JSON -->
+        <div id="mode-github" class="form-grid github-grid">
+          <div class="field">
+            <label for="ghOwner">GitHub Username / Org</label>
+            <input id="ghOwner" class="input" type="text" placeholder="เช่น somchai-dev">
+          </div>
+          <div class="field">
+            <label for="ghRepo">Repository Name</label>
+            <input id="ghRepo" class="input" type="text" placeholder="เช่น thai-science-news">
+          </div>
+          <div class="field">
+            <label for="ghBranch">Branch</label>
+            <input id="ghBranch" class="input" type="text" value="main">
+          </div>
+          <div class="field">
+            <label for="ghPath">ไฟล์ JSON ใน Repo</label>
+            <input id="ghPath" class="input" type="text" value="data/science-news-th.json">
+          </div>
+          <div>
+            <button id="fetchGhBtn" type="button" class="btn btn-primary" style="width:100%;">ดึงข่าวจาก GitHub</button>
+          </div>
+        </div>
+
+        <!-- Mode 2: Direct NewsData.io API -->
+        <div id="mode-direct" class="form-grid api-grid" style="display:none;">
+          <div class="field">
+            <label for="apiKeyInput">NewsData.io API Key (ใช้เฉพาะในเบราว์เซอร์ของคุณ)</label>
+            <input id="apiKeyInput" class="input" type="password" placeholder="pub_xxxxxxxxxxxxxxxxxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="apiQueryInput">คำค้นหาเพิ่มเติม (ไม่บังคับ)</label>
+            <input id="apiQueryInput" class="input" type="text" placeholder="เช่น AI, อวกาศ, ชีววิทยา, พลังงาน">
+          </div>
+          <div>
+            <button id="fetchApiBtn" type="button" class="btn btn-primary" style="width:100%;">ดึงข่าวสดจาก API</button>
+          </div>
+        </div>
+
+        <div class="connect-footer">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="sourceBadge" class="badge badge-info">ยังไม่ได้เชื่อมต่อข้อมูล</span>
+            <span id="statusDetail">เลือกโหมดด้านบนเพื่อดึงข่าววิทยาศาสตร์ภาษาไทย</span>
+          </div>
+          <button id="loadSampleBtn" type="button" class="btn btn-secondary" style="padding:5px 12px; font-size:0.8rem;">ดูตัวอย่างโครงสร้างข่าว (Sample Data)</button>
+        </div>
+      </section>
+
+      <div id="errorBox" class="alert-box alert-err" role="alert">
+        <div><strong>เกิดข้อผิดพลาด:</strong> <span id="errorMsg"></span></div>
+        <button id="dismissErrBtn" type="button" class="btn btn-secondary" style="padding:5px 12px;">ปิด</button>
+      </div>
+
+      <!-- Filter Toolbar -->
+      <section id="toolbarSection" class="toolbar" style="display:none;">
+        <div class="toolbar-left">
+          <input id="searchInput" class="input" type="search" placeholder="ค้นหาหัวข้อข่าว หรือคำสำคัญ..." style="max-width:300px;">
+          <select id="sourceFilter" class="select" style="max-width:220px;">
+            <option value="all">ทุกแหล่งข่าว</option>
+          </select>
+        </div>
+        <div class="toolbar-stats">
+          <span id="countStat">0 บทความ</span>
+          <span id="updatedStat"></span>
+        </div>
+      </section>
+
+      <!-- News Container -->
+      <section id="newsContainer">
+        <div class="empty-state">
+          <div class="empty-icon">🛰️</div>
+          <h2 class="empty-title">พร้อมเชื่อมต่อข่าววิทยาศาสตร์ภาษาไทยรายวัน</h2>
+          <p class="empty-desc">
+            กรอกข้อมูล <strong>GitHub Repository</strong> ที่รัน GitHub Actions เก็บไฟล์ JSON จาก NewsData.io หรือสลับไปที่ <strong>โหมดเรียก NewsData.io API โดยตรง</strong> เพื่อดึงข่าวจริงทันที
+          </p>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button id="goGithubGuideBtn" type="button" class="btn btn-primary">ดูวิธีตั้งค่า GitHub Actions</button>
+            <button id="emptySampleBtn" type="button" class="btn btn-secondary">ดูตัวอย่างหน้าตาฟีดข่าว (Sample Data)</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: GITHUB AUTOMATION GUIDE -->
+    <div id="panel-github" class="view-panel">
+      <div class="guide-stack">
+        <article class="card">
+          <h2 style="margin-top:0; font-size:1.15rem;">สถาปัตยกรรม: เชื่อม GitHub + NewsData.io อย่างปลอดภัย</h2>
+          <p style="color:var(--muted); margin-bottom:0;">
+            เนื่องจาก <strong>NewsData.io</strong> ห้ามเปิดเผย API Key ในโค้ดหน้าเว็บสาธารณะ (Client-side) วิธีที่ดีที่สุดสำหรับเว็บที่โฮสต์บน <strong>GitHub Pages</strong> คือให้ <strong>GitHub Actions</strong> รันสคริปต์ Python ทุกเช้าโดยดึง Key จาก <em>GitHub Secrets</em> แล้วบันทึกผลลัพธ์เป็นไฟล์ JSON ใน Repo จากนั้นหน้าเว็บนี้จะดึงไฟล์ JSON นั้นมาแสดงผลได้ฟรี 100%
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="code-head">
+            <h3 class="code-title">1. สร้างไฟล์ <code>scripts/fetch_news.py</code> ใน Repository</h3>
+            <button type="button" class="btn btn-secondary copy-code-btn" data-target="pyCode" style="padding:6px 12px; font-size:0.82rem;">คัดลอกโค้ด Python</button>
+          </div>
+          <pre id="pyCode" class="code-block">import json
+import os
+from datetime import datetime, timezone
+import requests
+
+API_KEY = os.environ["NEWSDATA_API_KEY"]
+URL = "https://newsdata.io/api/2/news"
+
+params = {
+    "apikey": API_KEY,
+    "language": "th",
+    "category": "science",
+    "removeduplicate": 1
+}
+
+res = requests.get(URL, params=params, timeout=20)
+res.raise_for_status()
+payload = res.json()
+
+os.makedirs("data", exist_ok=True)
+output = {
+    "fetched_at": datetime.now(timezone.utc).isoformat(),
+    "totalResults": payload.get("totalResults", 0),
+    "results": payload.get("results", [])
+}
+
+with open("data/science-news-th.json", "w", encoding="utf-8") as f:
+    json.dump(output, f, ensure_ascii=False, indent=2)
+
+print(f"Saved {len(output['results'])} Thai science articles.")</pre>
+        </article>
+
+        <article class="card">
+          <div class="code-head">
+            <h3 class="code-title">2. สร้างไฟล์ <code>.github/workflows/daily-science-news.yml</code></h3>
+            <button type="button" class="btn btn-secondary copy-code-btn" data-target="ymlCode" style="padding:6px 12px; font-size:0.82rem;">คัดลอกไฟล์ Workflow</button>
+          </div>
+          <pre id="ymlCode" class="code-block">name: Daily Thai Science News
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # รันทุกวัน 07:00 น. เวลาไทย (00:00 UTC)
+  workflow_dispatch:    # กดรันเองได้จากหน้า GitHub Actions
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Fetch Thai Science News from NewsData.io
+        env:
+          NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
+        run: python scripts/fetch_news.py
+
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/science-news-th.json
+          git diff --staged --quiet || git commit -m "chore: update daily Thai science news"
+          git push</pre>
+        </article>
+
+        <article class="card">
+          <h3 class="code-title" style="margin-bottom:8px;">3. ขั้นตอนเปิดใช้งานบน GitHub</h3>
+          <ol style="margin:0; padding-left:20px; color:var(--muted); font-size:0.92rem;">
+            <li>สร้าง Repository ใหม่บน GitHub แล้วอัปโหลดไฟล์เว็บแอพนี้เป็น <code>index.html</code></li>
+            <li>ไปที่ <strong>Settings → Secrets and variables → Actions</strong> แล้วเพิ่ม Secret ชื่อ <code>NEWSDATA_API_KEY</code></li>
+            <li>ไปที่แท็บ <strong>Actions</strong> กดรัน <em>Daily Thai Science News</em> หนึ่งครั้ง เพื่อสร้างไฟล์ <code>data/science-news-th.json</code></li>
+            <li>เปิด <strong>Settings → Pages</strong> เลือก Deploy from branch <code>main</code> แล้วนำชื่อ User/Repo มากรอกในหน้าแรกของเว็บแอพนี้ได้ทันที</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      ขับเคลื่อนด้วย <a href="https://newsdata.io/documentation/news-api" target="_blank" rel="noopener">NewsData.io News API V2</a> •
+      <a href="https://github.com/newsdataapi" target="_blank" rel="noopener">NewsData.io on GitHub</a>
+    </footer>
+  </main>
+
+  <!-- Article Detail Modal -->
+  <div id="articleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalSource" class="badge badge-brand" style="margin-bottom:8px;">แหล่งข่าว</span>
+          <h2 id="modalTitle" style="margin:0; font-size:1.25rem; line-height:1.35;">หัวข้อข่าว</h2>
+          <div id="modalDate" style="font-size:0.82rem; color:var(--muted); margin-top:4px;"></div>
+        </div>
+        <button id="modalCloseBtn" type="button" class="modal-close" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="modalImageWrap" style="margin-bottom:16px;"></div>
+      <p id="modalBody" style="font-size:0.95rem; color:var(--ink); white-space:pre-line; margin:0 0 20px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button id="modalDismissBtn" type="button" class="btn btn-secondary">ปิด</button>
+        <a id="modalExternalLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">อ่านฉบับเต็มที่เว็บต้นทาง ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        mode: "github",
+        articles: [],
+        isSample: false,
+        fetchedAt: null
+      };
+
+      const el = {
+        modeGithub: document.getElementById("mode-github"),
+        modeDirect: document.getElementById("mode-direct"),
+        ghOwner: document.getElementById("ghOwner"),
+        ghRepo: document.getElementById("ghRepo"),
+        ghBranch: document.getElementById("ghBranch"),
+        ghPath: document.getElementById("ghPath"),
+        fetchGhBtn: document.getElementById("fetchGhBtn"),
+        apiKeyInput: document.getElementById("apiKeyInput"),
+        apiQueryInput: document.getElementById("apiQueryInput"),
+        fetchApiBtn: document.getElementById("fetchApiBtn"),
+        sourceBadge: document.getElementById("sourceBadge"),
+        statusDetail: document.getElementById("statusDetail"),
+        loadSampleBtn: document.getElementById("loadSampleBtn"),
+        emptySampleBtn: document.getElementById("emptySampleBtn"),
+        goGithubGuideBtn: document.getElementById("goGithubGuideBtn"),
+        errorBox: document.getElementById("errorBox"),
+        errorMsg: document.getElementById("errorMsg"),
+        dismissErrBtn: document.getElementById("dismissErrBtn"),
+        toolbarSection: document.getElementById("toolbarSection"),
+        searchInput: document.getElementById("searchInput"),
+        sourceFilter: document.getElementById("sourceFilter"),
+        countStat: document.getElementById("countStat"),
+        updatedStat: document.getElementById("updatedStat"),
+        newsContainer: document.getElementById("newsContainer"),
+        modal: document.getElementById("articleModal"),
+        modalSource: document.getElementById("modalSource"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalDate: document.getElementById("modalDate"),
+        modalImageWrap: document.getElementById("modalImageWrap"),
+        modalBody: document.getElementById("modalBody"),
+        modalExternalLink: document.getElementById("modalExternalLink"),
+        modalCloseBtn: document.getElementById("modalCloseBtn"),
+        modalDismissBtn: document.getElementById("modalDismissBtn")
+      };
+
+      // Tab navigation
+      function switchTab(tabName) {
+        document.querySelectorAll(".nav-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".view-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "panel-" + tabName);
+        });
+      }
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      el.goGithubGuideBtn.addEventListener("click", () => switchTab("github"));
+
+      // Connection mode switch
+      document.querySelectorAll(".mode-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.mode = pill.dataset.mode;
+          document.querySelectorAll(".mode-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          el.modeGithub.style.display = state.mode === "github" ? "grid" : "none";
+          el.modeDirect.style.display = state.mode === "direct" ? "grid" : "none";
+        });
+      });
+
+      function showError(msg) {
+        el.errorMsg.textContent = msg;
+        el.errorBox.classList.add("visible");
+      }
+
+      function hideError() {
+        el.errorBox.classList.remove("visible");
+      }
+      el.dismissErrBtn.addEventListener("click", hideError);
+
+      // Fetch from GitHub Raw JSON
+      el.fetchGhBtn.addEventListener("click", async () => {
+        const owner = el.ghOwner.value.trim();
+        const repo = el.ghRepo.value.trim();
+        const branch = el.ghBranch.value.trim() || "main";
+        const path = el.ghPath.value.trim().replace(/^\/+/, "");
+
+        if (!owner || !repo || !path) {
+          showError("กรุณากรอก GitHub Username, Repository Name และ Path ของไฟล์ JSON ให้ครบถ้วน");
+          return;
+        }
+
+        const rawUrl = `about:invalid#zPythonSafez`;
+        hideError();
+        el.fetchGhBtn.disabled = true;
+        el.sourceBadge.className = "badge badge-info";
+        el.sourceBadge.textContent = "กำลังโหลดจาก GitHub...";
+
+        try {
+          const res = await fetch(rawUrl, { cache: "no-store" });
+          if (!res.ok) throw new Error(`ไม่พบไฟล์ใน GitHub (HTTP ${res.status})`);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.results || []);
+          loadArticles(list, false, `GitHub: ${owner}/${repo}`, data.fetched_at || null);
+        } catch (err) {
+          showError(err.message);
+          el.sourceBadge.className = "badge badge-err";
+          el.sourceBadge.textContent = "เชื่อมต่อ GitHub ไม่สำเร็จ";
+        } finally {
+          el.fetchGhBtn.disabled = false;
+        }
+      });
+
+      // Fetch directly from NewsData.io API V2
+      el.fetchApiBtn.addEventListener("click", async () => {
+        const apiKey = el.apiKeyInput.value.trim();
+        const q = el.apiQueryInput.value.trim();
+
+        if (!apiKey) {
+          showError("กรุณากรอก NewsData.io API Key ก่อนดึงข้อมูล");
+          return;
+        }
+
+        const params = new URLSearchParams({
+          apikey: apiKey,
+          language: "th",
+          category: "science",
+          removeduplicate: "1"
+        });
+        if (q) params.set("q", q);
+
+        const url = about:invalid#zPythonSafez;
+        hideError();
+        el.fetchApiBtn.disabled = true;
+        el.sourceBadge.className = "badge badge-info";
+        el.sourceBadge.textContent = "กำลังเรียก NewsData.io...";
+
+        try {
+          const res = await fetch(url);
+          const data = await res.json();
+          if (!res.ok || data.status === "error") {
+            const msg = (data && data.results && data.results.message) || data.message || `HTTP ${res.status}`;
+            throw new Error(msg);
+          }
+          loadArticles(data.results || [], false, "NewsData.io API V2 (Live)", new Date().toISOString());
+        } catch (err) {
+          showError(err.message);
+          el.sourceBadge.className = "badge badge-err";
+          el.sourceBadge.textContent = "เรียก API ไม่สำเร็จ";
+        } finally {
+          el.fetchApiBtn.disabled = false;
+        }
+      });
+
+      // Sample Data (Clearly labeled)
+      function triggerSampleData() {
+        hideError();
+        const sample = [
+          {
+            article_id: "sample-1",
+            title: "[ตัวอย่าง] นักวิจัยไทยพัฒนาวัสดุชีวภาพจากกากกาแฟสำหรับดูดซับโลหะหนักในน้ำเสีย",
+            description: "ข้อมูลนี้เป็นตัวอย่างโครงสร้าง JSON จาก NewsData.io เพื่อแสดงหน้าตาการ์ดข่าวและการจัดหมวดหมู่ก่อนเชื่อมต่อ API จริง",
+            content: "นี่คือข้อความตัวอย่าง (Sample Data) สำหรับทดสอบหน้าต่างอ่านรายละเอียดข่าว เมื่อเชื่อมต่อกับ GitHub JSON หรือ NewsData.io API จริง เนื้อหาจริงจากสำนักข่าวจะแสดงในส่วนนี้",
+            source_name: "Sample Science Daily",
+            pubDate: new Date().toISOString(),
+            category: ["science"],
+            keywords: ["วัสดุชีวภาพ", "สิ่งแวดล้อม", "Sample Data"],
+            image_url: null,
+            link: "https://newsdata.io/documentation/news-api"
+          },
+          {
+            article_id: "sample-2",
+            title: "[ตัวอย่าง] กล้องโทรทรรศน์อวกาศตรวจพบโมเลกุลอินทรีย์ในชั้นบรรยากาศดาวเคราะห์นอกระบบสุริยะ",
+            description: "ตัวอย่างการแสดงผลข่าวดาราศาสตร์และอวกาศ พร้อมแท็กคำสำคัญและปุ่มเปิดอ่านที่เว็บไซต์ต้นทาง",
+            content: "นี่คือข้อความตัวอย่าง (Sample Data) สำหรับทดสอบการทำงานของระบบค้นหาและตัวกรองแหล่งข่าว",
+            source_name: "Sample Astro TH",
+            pubDate: new Date(Date.now() - 3600 * 1000 * 3).toISOString(),
+            category: ["science"],
+            keywords: ["ดาราศาสตร์", "อวกาศ", "Sample Data"],
+            image_url: null,
+            link: "https://newsdata.io/"
+          },
+          {
+            article_id: "sample-3",
+            title: "[ตัวอย่าง] เทคโนโลยี AI ช่วยวิเคราะห์ภาพถ่ายใบพืชเพื่อคัดกรองโรคในแปลงเกษตรแม่นยำ",
+            description: "ตัวอย่างข่าวด้านเทคโนโลยีชีวภาพและปัญญาประดิษฐ์ทางการเกษตรที่ดึงจากหมวด science ภาษาไทย",
+            content: "นี่คือข้อความตัวอย่าง (Sample Data) เพื่อสาธิตการแสดงผลแบบ Responsive Grid",
+            source_name: "Sample Biotech News",
+            pubDate: new Date(Date.now() - 3600 * 1000 * 7).toISOString(),
+            category: ["science"],
+            keywords: ["AI", "เกษตรแม่นยำ", "Sample Data"],
+            image_url: null,
+            link: "https://github.com/newsdataapi"
+          }
+        ];
+        loadArticles(sample, true, "ข้อมูลตัวอย่าง (Sample Data)", new Date().toISOString());
+      }
+
+      el.loadSampleBtn.addEventListener("click", triggerSampleData);
+      el.emptySampleBtn.addEventListener("click", triggerSampleData);
+
+      function loadArticles(articles, isSample, sourceLabel, fetchedAt) {
+        state.articles = articles;
+        state.isSample = isSample;
+        state.fetchedAt = fetchedAt;
+
+        el.sourceBadge.className = isSample ? "badge badge-sample" : "badge badge-brand";
+        el.sourceBadge.textContent = isSample ? "Sample Data (ข้อมูลตัวอย่าง)" : "เชื่อมต่อข้อมูลจริงสำเร็จ";
+        el.statusDetail.textContent = `แหล่งที่มา: ${sourceLabel}`;
+
+        el.toolbarSection.style.display = "flex";
+
+        // Populate source filter
+        const sources = Array.from(new Set(articles.map((a) => a.source_name).filter(Boolean))).sort();
+        el.sourceFilter.innerHTML = '<option value="all">ทุกแหล่งข่าว</option>' +
+          sources.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+        el.searchInput.value = "";
+        renderFiltered();
+      }
+
+      function renderFiltered() {
+        const q = el.searchInput.value.trim().toLowerCase();
+        const src = el.sourceFilter.value;
+
+        const filtered = state.articles.filter((a) => {
+          if (src !== "all" && a.source_name !== src) return false;
+          if (!q) return true;
+          const hay = [a.title, a.description, a.source_name, ...(a.keywords || [])].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        el.countStat.textContent = `แสดง ${filtered.length} จาก ${state.articles.length} บทความ`;
+        el.updatedStat.textContent = state.fetchedAt
+          ? "อัปเดต: " + formatThaiDate(state.fetchedAt)
+          : "";
+
+        if (!filtered.length) {
+          el.newsContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🔍</div>
+              <h2 class="empty-title">ไม่พบข่าวที่ตรงกับเงื่อนไข</h2>
+              <p class="empty-desc">ลองล้างคำค้นหาหรือเปลี่ยนตัวกรองแหล่งข่าวด้านบน</p>
+            </div>`;
+          return;
+        }
+
+        const cardsHtml = filtered.map((art, idx) => {
+          const tags = (art.keywords || art.ai_tag || []).slice(0, 3);
+          const thumbHtml = art.image_url
+            ? `<img class="news-thumb" src="${escapeHtml(art.image_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'news-thumb-placeholder\\'>🔬</div>'">`
+            : `<div class="news-thumb-placeholder" aria-hidden="true">🔬</div>`;
+
+          return `
+            <article class="news-card">
+              ${thumbHtml}
+              <div class="news-body">
+                <div class="news-meta">
+                  <span class="news-source">${escapeHtml(art.source_name || "ไม่ระบุแหล่งข่าว")}</span>
+                  <span>${formatThaiDate(art.pubDate)}</span>
+                </div>
+                <h3 class="news-title">${escapeHtml(art.title || "ไม่มีหัวข้อ")}</h3>
+                <p class="news-desc">${escapeHtml(art.description || "ไม่มีคำอธิบายย่อ")}</p>
+                ${tags.length ? `<div class="news-tags">${tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+                <div class="news-actions">
+                  <button type="button" class="btn btn-secondary read-more-btn" data-index="${state.articles.indexOf(art)}" style="padding:6px 12px; font-size:0.82rem;">อ่านสรุปในหน้านี้</button>
+                  ${art.link ? `<a class="link-btn" href="${escapeHtml(art.link)}" target="_blank" rel="noopener">เว็บต้นทาง ↗</a>` : ""}
+                </div>
+              </div>
+            </article>`;
+        }).join("");
+
+        el.newsContainer.innerHTML = `<div class="news-grid">${cardsHtml}</div>`;
+
+        document.querySelectorAll(".read-more-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const article = state.articles[parseInt(btn.dataset.index, 10)];
+            if (article) openModal(article);
+          });
+        });
+      }
+
+      el.searchInput.addEventListener("input", renderFiltered);
+      el.sourceFilter.addEventListener("change", renderFiltered);
+
+      function openModal(art) {
+        el.modalSource.textContent = art.source_name || "แหล่งข่าว";
+        el.modalTitle.textContent = art.title || "";
+        el.modalDate.textContent = "เผยแพร่เมื่อ: " + formatThaiDate(art.pubDate);
+        el.modalImageWrap.innerHTML = art.image_url
+          ? `<img src="${escapeHtml(art.image_url)}" alt="" style="width:100%; max-height:280px; object-fit:cover; border-radius:8px;">`
+          : "";
+        el.modalBody.textContent = art.content || art.description || "ไม่มีเนื้อหาเพิ่มเติม";
+        if (art.link) {
+          el.modalExternalLink.href = art.link;
+          el.modalExternalLink.style.display = "inline-flex";
+        } else {
+          el.modalExternalLink.style.display = "none";
+        }
+        el.modal.classList.add("open");
+      }
+
+      function closeModal() {
+        el.modal.classList.remove("open");
+      }
+      el.modalCloseBtn.addEventListener("click", closeModal);
+      el.modalDismissBtn.addEventListener("click", closeModal);
+      el.modal.addEventListener("click", (e) => {
+        if (e.target === el.modal) closeModal();
+      });
+
+      // Copy code buttons in GitHub Guide
+      document.querySelectorAll(".copy-code-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (!target) return;
+          try {
+            await navigator.clipboard.writeText(target.textContent);
+            const orig = btn.textContent;
+            btn.textContent = "คัดลอกแล้ว ✓";
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+          } catch {
+            // Fallback: do nothing silently
+          }
+        });
+      });
+
+      function formatThaiDate(str) {
+        if (!str) return "—";
+        const d = new Date(str.replace(" ", "T"));
+        if (Number.isNaN(d.getTime())) return str;
+        return d.toLocaleString("th-TH", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+    })();
+  </script>
+</body>
+</html>
