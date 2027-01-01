@@ -13,10 +13,12 @@ headers = {
 params = {
     "language": "th",
     "category": "science",
-    "removeduplicate": 1
+    "remove_duplicate": 1
 }
 
 res = requests.get(URL, headers=headers, params=params, timeout=20)
+if not res.ok:
+    print("API Error Response:", res.text)
 res.raise_for_status()
 payload = res.json()
 
