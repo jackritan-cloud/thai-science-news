@@ -1,7 +1,223 @@
 {
-  "fetched_at": "2027-01-01T07:45:03.824868+00:00",
+  "fetched_at": "2027-01-02T04:00:12.019505+00:00",
   "totalResults": 0,
   "results": [
+    {
+      "id": "fba2655ec4034dd61fdf7f10b1097572",
+      "title": "กสิกรไทย ชี้ภาษีสหรัฐฯ ตัวแปรชี้ทิศทางเศรษฐกิจอาเซียนปี 2570 จับตาจีนชะลอ เวียดนามส่งออกเสี่ยง",
+      "meta_description": "ศูนย์วิจัยกสิกรไทย ประเมินแนวโน้มเศรษฐกิจอาเซียนและจีนใ […] The post กสิกรไทย ชี้ภาษีสหรัฐฯ ตัวแปรชี้ทิศทางเศรษฐกิจอาเซียนปี 2570 จับตาจีนชะลอ เวียดนามส่งออกเสี่ยง appeared first on .",
+      "content": "ONLY AVAILABLE IN PAID PLANS",
+      "url": "https://www.thaipost.net/economy-news/1139025/",
+      "published_at": "2027-01-01T10:31:46Z",
+      "fetched_at": "2027-01-01T10:36:41Z",
+      "datatype": "news",
+      "language": "thai",
+      "country": [
+        "thailand"
+      ],
+      "category": [
+        "top",
+        "business",
+        "science"
+      ],
+      "keyword": [
+        "เศรษฐกิจ",
+        "การค้า",
+        "จีน",
+        "ศูนย์วิจัยกสิกรไทย",
+        "อาเซียน",
+        "ภาษีสหรัฐ"
+      ],
+      "creator": [
+        "แหม่ม"
+      ],
+      "duplicate": false,
+      "media": {
+        "image_url": "https://storage-wp.thaipost.net/2027/01/PR-AECChina-Update-2027.jpg",
+        "video_url": null
+      },
+      "source": {
+        "name": "Thai Post",
+        "url": "https://www.thaipost.net",
+        "icon_url": "https://i.newsdata.io/thaipost.jpg",
+        "priority": 121966
+      },
+      "ai": {
+        "summary": "ONLY AVAILABLE IN PAID PLANS",
+        "sentiment": {
+          "label": "neutral",
+          "score": {
+            "negative": 3.61,
+            "neutral": 93.91,
+            "positive": 2.48
+          }
+        },
+        "tag": [
+          "economy",
+          "research"
+        ],
+        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
+        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
+      }
+    },
+    {
+      "id": "811f56a25e7cee4627f2aca85ee4c65e",
+      "title": "นงนุช เวิลด์ พัทยา รับศักราชใหม่ 2570 ทำบุญตักบาตรพระ 19 รูป",
+      "meta_description": "นงนุช เวิลด์ พัทยา รับศักราชใหม่ 2570 ทำบุญตักบาตรพระ 19 รูป เปิดตัว “รถไฟลอยฟ้า” แลนด์มาร์กใหม่ พาท่องเที่ยวอาณาจักรแห่งการเรียนรู้ด้านพฤกษศาสตร์ วันที่ 1 มกราคม 2570 นงนุช เวิลด์ พัทยา (NONGNOOCH WORLD PATTAYA) โดยคุณกัมพล ตันสัจจา ประธานนงนุช เวิลด์ พัทยา พร้อมด้วยคุณนันทา ตันสัจจา กรรมการบริหาร จัดกิจกรรมต้อนรับศักราชใหม่ เสริมสิริมงคลควบคู่กับการเปิดประสบการณ์ท่องเที่ยวรูปแบบใหม่ โดยเริ่มต้นเวลา 07.00 น. ด้วยพิธีทำบุญตักบาตรข้าวสารอาหารแห้งแด่พระสงฆ์ จำนวน 19 รูป มีคณะผู้บริหาร พนักงาน และนักท่องเที่ยวร่วมทำบุญเนื่องในวันขึ้นปีใหม่ จากนั้นพระสงฆ์ให้พรและประพรมน้ำพระพุทธมนต์แก่ผู้ร่วมงาน เพื่อความเป็นสิริมงคลในการเริ่มต้นศักราชใหม่ ต่อมาเวลา 07.30 น. จัดพิธีเปิดตัว “รถไฟลอยฟ้า” (NONGNOOCH SKY TRAIN) แลนด์มาร์กแห่งใหม่ของนงนุช เวิลด์ พัทยา […] Source",
+      "content": "ONLY AVAILABLE IN PAID PLANS",
+      "url": "https://www.chiangmainews.co.th/social/4260362/",
+      "published_at": "2027-01-01T09:17:04Z",
+      "fetched_at": "2027-01-01T09:46:14Z",
+      "datatype": "news",
+      "language": "thai",
+      "country": [
+        "thailand"
+      ],
+      "category": [
+        "top",
+        "education",
+        "science"
+      ],
+      "keyword": [
+        "สังคม"
+      ],
+      "creator": [
+        "rramida"
+      ],
+      "duplicate": false,
+      "media": {
+        "image_url": "https://www.chiangmainews.co.th/wp-content/uploads/2027/01/01/4260362/1798794995_188094-chiangmainews.jpg",
+        "video_url": null
+      },
+      "source": {
+        "name": "Chiang Mai News",
+        "url": "https://www.chiangmainews.co.th",
+        "icon_url": "https://i.newsdata.io/chiangmainews.jpg",
+        "priority": 3142426
+      },
+      "ai": {
+        "summary": "ONLY AVAILABLE IN PAID PLANS",
+        "sentiment": {
+          "label": "positive",
+          "score": {
+            "negative": 0.85,
+            "neutral": 8.93,
+            "positive": 90.22
+          }
+        },
+        "tag": [
+          "education",
+          "science and innovations"
+        ],
+        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
+        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
+      }
+    },
+    {
+      "id": "2cd0c232395277c698fcdbab49dd3b0a",
+      "title": "ระทึกคืนเคานต์ดาวน์ กระสุนปืน 11 มม. ตกทะลุหลังคาบ้าน หนุ่มม.6 หวิดดับ",
+      "meta_description": "ระทึกคืนเคานต์ดาวน์ กระสุนปืน 11 มม. ตกทะลุหลังคาบ้าน ห […]",
+      "content": "ONLY AVAILABLE IN PAID PLANS",
+      "url": "https://www.matichon.co.th/region/news_6033524",
+      "published_at": "2027-01-01T08:28:10Z",
+      "fetched_at": "2027-01-01T08:41:35Z",
+      "datatype": "blog",
+      "language": "thai",
+      "country": [
+        "thailand"
+      ],
+      "category": [
+        "top",
+        "science"
+      ],
+      "keyword": [
+        "ภูมิภาค",
+        "ลำปาง",
+        "ยิงปืนขึ้นฟ้า"
+      ],
+      "creator": [
+        "kk"
+      ],
+      "duplicate": false,
+      "media": {
+        "image_url": "https://www.matichon.co.th/wp-content/uploads/2027/01/count1.jpg",
+        "video_url": null
+      },
+      "source": {
+        "name": "มติชนออนไลน์\"",
+        "url": "https://www.matichon.co.th",
+        "icon_url": "https://i.newsdata.io/matichon.jpg",
+        "priority": 523464
+      },
+      "ai": {
+        "summary": "ONLY AVAILABLE IN PAID PLANS",
+        "sentiment": {
+          "label": "neutral",
+          "score": {
+            "negative": 3.21,
+            "neutral": 90.8,
+            "positive": 5.99
+          }
+        },
+        "tag": [
+          "science and innovations",
+          "research"
+        ],
+        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
+        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
+      }
+    },
+    {
+      "id": "ba18e7c87478f92f0d04d6f9423fce40",
+      "title": "สามขัตติยนารีคู่แผ่นดิน รัชกาลที่ 10 จันทร์กระจ่างฟ้าเคียงข้างราชบัลลังก์",
+      "meta_description": "ราชบัลลังก์ไม่ได้ยืนหยัดด้วยกาลเวลาเพียงอย่างเดียว แต่ต้องอาศัยพลังของการสืบสานและการปรับตัวให้เข้ากับยุคสมัย หาก “พระบาทสมเด็จพระวชิรเกล้าเจ้าอยู่หัว” ทรงเปรียบดุจ “พระอาทิตย์ทอแสงร้อนแรง”",
+      "content": "ONLY AVAILABLE IN PAID PLANS",
+      "url": "https://www.thairath.co.th/news/royal/2981291",
+      "published_at": "2026-12-31T21:04:00Z",
+      "fetched_at": "2027-01-01T00:21:41Z",
+      "datatype": "news",
+      "language": "thai",
+      "country": [
+        "thailand"
+      ],
+      "category": [
+        "top",
+        "business",
+        "science"
+      ],
+      "keyword": null,
+      "creator": [
+        "ไทยรัฐออนไลน์"
+      ],
+      "duplicate": false,
+      "media": {
+        "image_url": "https://static.thairath.co.th/media/CiHZjUdJ5HPNXJ92O20TMG4KhP4T2M9Co0.jpg",
+        "video_url": null
+      },
+      "source": {
+        "name": "Thairath",
+        "url": "https://www.thairath.co.th",
+        "icon_url": "https://i.newsdata.io/thairath.png",
+        "priority": 44507
+      },
+      "ai": {
+        "summary": "ONLY AVAILABLE IN PAID PLANS",
+        "sentiment": {
+          "label": "positive",
+          "score": {
+            "negative": 0.67,
+            "neutral": 10.34,
+            "positive": 88.99
+          }
+        },
+        "tag": [
+          "science and innovations",
+          "corporate social responsibility"
+        ],
+        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
+        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
+      }
+    },
     {
       "id": "445a7ec5337cdd9a10f932719917ba9d",
       "title": "ชื่อเอ็กซ์ หรือ ขิง",
@@ -324,228 +540,6 @@
         "tag": [
           "research",
           "education"
-        ],
-        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
-        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
-      }
-    },
-    {
-      "id": "15ee4545a9fe50b50f5ef27d4b6628ea",
-      "title": "ประชุมและมอบเครื่องดื่มให้ จนท.ที่ปฎิบัติงานช่วงเทศกาล",
-      "meta_description": "วันนี้ช่วงเช้าที่ผ่านมานายวิทยา พงษ์ศิริ ประธาน กต.ตร.สภ.สันทราย พ.ต.อ.สถิตชัย นิตยวัน ผกก.สภ.สันทราย กต.ตร.สภ.สันทราย และที่ปรึกษา กต.ตร.สภ.สันทราย พร้อมข้าราชการตำรวจภูธรสันทราย ได้ร่วมประชุมคณะกรรมการตรวจสอบและติดตามการบริหารงานตำรวจ สถานีตำรวจภูธรสันทราย ครั้งที่ 8/2569 เพื่อรายงานผลการดำเนินกิจกรรมต่างๆ ที่ผ่านมา รับฟังปัญหาข้อเสนอแนะที่จะนำมาปรับปรุง หลังจากที่ประชุมเสร็จก็ร่วมกันมอบอาหาร-น้ำ และเครื่องดื่ม เพื่อเตรียมความพร้อมในการให้บริการประชาชนช่วงเทศกาลปีใหม่ 2570 ที่หลายๆหน่วยงานได้ปฎิบัติหน้าที่ตามจุดต่างๆของพื้นที่เขต อ.สันทราย Source",
-      "content": "ONLY AVAILABLE IN PAID PLANS",
-      "url": "https://www.chiangmainews.co.th/social/4259129/",
-      "published_at": "2026-12-31T03:00:54Z",
-      "fetched_at": "2026-12-31T03:46:01Z",
-      "datatype": "news",
-      "language": "thai",
-      "country": [
-        "thailand"
-      ],
-      "category": [
-        "top",
-        "science"
-      ],
-      "keyword": [
-        "เชียงใหม่",
-        "สังคม"
-      ],
-      "creator": [
-        "rramida"
-      ],
-      "duplicate": false,
-      "media": {
-        "image_url": "https://www.chiangmainews.co.th/wp-content/uploads/2026/12/31/4259129/1798686002_152387-chiangmainews.jpg",
-        "video_url": null
-      },
-      "source": {
-        "name": "Chiang Mai News",
-        "url": "https://www.chiangmainews.co.th",
-        "icon_url": "https://i.newsdata.io/chiangmainews.jpg",
-        "priority": 3142426
-      },
-      "ai": {
-        "summary": "ONLY AVAILABLE IN PAID PLANS",
-        "sentiment": {
-          "label": "neutral",
-          "score": {
-            "negative": 1.11,
-            "neutral": 78.24,
-            "positive": 20.65
-          }
-        },
-        "tag": [
-          "research",
-          "science and innovations"
-        ],
-        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
-        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
-      }
-    },
-    {
-      "id": "f8d47baa57e01dd0a70e69e4268cf927",
-      "title": "‘ศรีสุวรรณ’ ร้อง กก.ข้อมูลข่าวสารฯ หลัง ม.เกษตรฯ ปฏิเสธเปิดข้อมูลวิจัยกะเพรา",
-      "meta_description": "นายศรีสุวรรณ จรรยา นายกสมาคมต่อต้านสภาวะโลกร้อน เปิดเผยว่า สมาคมฯได้รับหนังสือแจ้งการปฏิเสธการให้ข้อมูลเกี่ยวกับการวิจัย “กะเพรา” ที่มหาวิทยาลัยเกษตรศาสตร์รับทำวิจัยให้กับบริษัทเอกชนชื่อดัง โดยอ้างว่าเป็นข้อมูลข่าวสารฯที่มีกฎหมายคุ้มครอง จึงไม่สามารถเปิดเผยได้ ตามกฎหมายข้อมูลข่าวสารของราชการ ชี้การปฏิเสธการให้ข้อมูลข่าวสารอาจขัดรัฐธรรมนูญและกฎหมาย The post ‘ศรีสุวรรณ’ ร้อง กก.ข้อมูลข่าวสารฯ หลัง ม.เกษตรฯ ปฏิเสธเปิดข้อมูลวิจัยกะเพรา appeared first on .",
-      "content": "ONLY AVAILABLE IN PAID PLANS",
-      "url": "https://www.thaipost.net/general-news/1138264/",
-      "published_at": "2026-12-30T13:09:38Z",
-      "fetched_at": "2026-12-30T13:36:52Z",
-      "datatype": "news",
-      "language": "thai",
-      "country": [
-        "thailand"
-      ],
-      "category": [
-        "top",
-        "politics",
-        "science"
-      ],
-      "keyword": [
-        "กะเพรา",
-        "ข่าวทั่วไป",
-        "ศรีสุวรรณ จรรยา"
-      ],
-      "creator": [
-        "หนึ่ง"
-      ],
-      "duplicate": false,
-      "media": {
-        "image_url": "https://storage-wp.thaipost.net/2026/12/632359.jpg",
-        "video_url": null
-      },
-      "source": {
-        "name": "Thai Post",
-        "url": "https://www.thaipost.net",
-        "icon_url": "https://i.newsdata.io/thaipost.jpg",
-        "priority": 121966
-      },
-      "ai": {
-        "summary": "ONLY AVAILABLE IN PAID PLANS",
-        "sentiment": {
-          "label": "negative",
-          "score": {
-            "negative": 74.86,
-            "neutral": 23.37,
-            "positive": 1.77
-          }
-        },
-        "tag": [
-          "research",
-          "government"
-        ],
-        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
-        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
-      }
-    },
-    {
-      "id": "ada35e4bba80593a4103b534d4954349",
-      "title": "ได้ฤกษ์ปรับ ครม.รึยัง!?",
-      "meta_description": "ซินแส ดร.ภานุวัฒน์ พันธุ์วิชาติกุล ประธานสถาบันศาสตร์แห่งชีวิต วิเคราะห์ดวงเมืองและดวงชะตานายกรัฐมนตรีตามหลักฮวงจุ้ยและโหราศาสตร์จีน พร้อมจับตาทิศทางการเมืองไทย...",
-      "content": "ONLY AVAILABLE IN PAID PLANS",
-      "url": "https://siamrath.co.th/columns/analysis-articles/344947",
-      "published_at": "2026-12-30T10:47:53Z",
-      "fetched_at": "2026-12-30T11:08:17Z",
-      "datatype": "opinion",
-      "language": "thai",
-      "country": [
-        "thailand"
-      ],
-      "category": [
-        "top",
-        "lifestyle",
-        "science"
-      ],
-      "keyword": [
-        "ดวงครม",
-        "โหราศาสตร์จีน",
-        "ภานุวัฒน์พันธุ์วิชาติกุล",
-        "ปรับครม",
-        "ซินแสภานุวัฒน์",
-        "ดวงการเมือง",
-        "การเมืองไทย",
-        "รัฐบาล",
-        "ฮวงจุ้ย"
-      ],
-      "creator": [
-        "สยามรัฐออนไลน์"
-      ],
-      "duplicate": false,
-      "media": {
-        "image_url": "https://img.siamrath.co.th/assets/265a5df7-cf97-4723-ab40-364b3267a1ad?width=1200&quality=85&format=webp",
-        "video_url": null
-      },
-      "source": {
-        "name": "Siamrath",
-        "url": "https://siamrath.co.th",
-        "icon_url": "https://i.newsdata.io/siamrath.png",
-        "priority": 187509
-      },
-      "ai": {
-        "summary": "ONLY AVAILABLE IN PAID PLANS",
-        "sentiment": {
-          "label": "neutral",
-          "score": {
-            "negative": 0.77,
-            "neutral": 95.12,
-            "positive": 4.11
-          }
-        },
-        "tag": [
-          "research",
-          "awards and recognitions"
-        ],
-        "region": "ONLY AVAILABLE IN CORPORATE PLANS",
-        "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
-      }
-    },
-    {
-      "id": "07bc0f98da2618dfbc19288bb102ec2f",
-      "title": "ม.สวนดุสิต ภูมิใจ! “รศ.ดร.พรรณี สวนเพลง” ติดอันดับ World Top 2% Scholar 2026 สาขาวิทยาการคอมพิวเตอร์และเทคโนโลยีสารสนเทศ",
-      "meta_description": "รองศาสตราจารย์ ดร.พรรณี สวนเพลง นักวิจัยมหาวิทยาลัยสวนด […]",
-      "content": "ONLY AVAILABLE IN PAID PLANS",
-      "url": "https://www.matichon.co.th/publicize/news_6031313",
-      "published_at": "2026-12-30T09:54:25Z",
-      "fetched_at": "2026-12-30T10:11:38Z",
-      "datatype": "blog",
-      "language": "thai",
-      "country": [
-        "thailand"
-      ],
-      "category": [
-        "top",
-        "lifestyle",
-        "science"
-      ],
-      "keyword": [
-        "ข่าวประชาสัมพันธ์"
-      ],
-      "creator": [
-        "ruriya"
-      ],
-      "duplicate": false,
-      "media": {
-        "image_url": "https://www.matichon.co.th/wp-content/uploads/2026/12/01-42.jpg",
-        "video_url": null
-      },
-      "source": {
-        "name": "มติชนออนไลน์\"",
-        "url": "https://www.matichon.co.th",
-        "icon_url": "https://i.newsdata.io/matichon.jpg",
-        "priority": 523464
-      },
-      "ai": {
-        "summary": "ONLY AVAILABLE IN PAID PLANS",
-        "sentiment": {
-          "label": "positive",
-          "score": {
-            "negative": 0.79,
-            "neutral": 1.04,
-            "positive": 98.17
-          }
-        },
-        "tag": [
-          "research",
-          "awards and recognitions"
         ],
         "region": "ONLY AVAILABLE IN CORPORATE PLANS",
         "organization": "ONLY AVAILABLE IN CORPORATE PLANS"
